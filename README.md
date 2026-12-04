@@ -8,8 +8,9 @@ Python scripts (using `requests` only) for configuring a Domino 6.3+ deployment.
 | `create_environment.py` | Create a Compute Environment, or add a revision to one (`-e`) |
 | `create_hwtier.py` | Create a Hardware Tier, or update one (`--hwtier-id`) from a JSON file; `--dump` prints a tier as JSON |
 | `update_config_records.py` | Upsert Configuration Records from a JSON `{name: value}` file |
+| `keycloak-saml.py` | Copy Keycloak IdP `saml` to an enabled `saml-active` using real SAML IdP settings, then disable `saml` (credentials from the `keycloak-http` k8s secret) |
 
-Not yet implemented: feature flags (no API route in the 6.3.1 specs) and Keycloak configuration.
+Not yet implemented: feature flags (no API route in the 6.3.1 specs).
 
 ## Install
 ```bash
@@ -52,6 +53,11 @@ python create_hwtier.py --hwtier-id example-medium-k8s --file changes.json   # p
 
 # Configuration records
 python update_config_records.py --file records.json [--namespace common] [--dry-run]
+
+# Keycloak SAML identity provider (dry-run by default; needs kubectl access)
+python keycloak-saml.py --sso-url https://idp.example.com/sso --idp-entity-id https://idp.example.com/meta \
+  --signing-certificate idp.pem --dry-run false
+python keycloak-saml.py --metadata-url https://idp.example.com/metadata.xml --dry-run false
 ```
 
 ## Tests
